@@ -15,7 +15,7 @@ if (files.length === 0) {
 }
 
 let failures = 0;
-const wechatDraftTitles = dryRun || !isWechatConfigured() ? null : await getWechatDraftTitles();
+let wechatDraftTitles;
 for (const file of files) {
   const article = await loadArticle(file);
   const platforms = [
@@ -37,11 +37,14 @@ for (const file of files) {
       console.log(`- ${platform.name}: 未配置凭证，跳过`);
       continue;
     }
-    if (platform.id === "wechat" && wechatDraftTitles?.has(article.title)) {
-      console.log(`- ${platform.name}: 已有同标题草稿，跳过`);
-      const verification = await verifyWechatDraft(article);
-      console.log(`- 微信公众号草稿核验: ${JSON.stringify(verification)}`);
-      continue;
+    if (platform.id === "wechat") {
+      wechatDraftTitles ??= await getWechatDraftTitles();
+      if (wechatDraftTitles.has(article.title)) {
+        console.log(`- ${platform.name}: 已有同标题草稿，跳过`);
+        const verification = await verifyWechatDraft(article);
+        console.log(`- 微信公众号草稿核验: ${JSON.stringify(verification)}`);
+        continue;
+      }
     }
 
     try {
