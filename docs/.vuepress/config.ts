@@ -6,6 +6,11 @@ import { getHomePosts } from './home-posts.mjs';
 
 export default defineUserConfig({
   base: "/",
+  alias: {
+    "@theme-hope/modules/sidebar/components/Sidebar": fileURLToPath(
+      new URL("./sidebar/Sidebar.vue", import.meta.url),
+    ),
+  },
   plugins: [
     {
       name: 'blog-home-posts',

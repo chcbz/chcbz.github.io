@@ -143,3 +143,20 @@ html[data-theme="dark"] .home-journal {
 @media (prefers-reduced-motion: reduce) {
   .journal *, .journal *::before, .journal *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+// The article title follows the breadcrumb immediately.
+.theme-container:has(.vp-sidebar .archive) {
+  .vp-breadcrumb li.is-active:last-child {
+    display: none;
+  }
+
+  .vp-page-title h1 {
+    font-size: clamp(1.55rem, 2.45vw, 2.1rem);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .theme-hope-content p {
+    line-height: 1.85;
+  }
+}
